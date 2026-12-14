@@ -94,8 +94,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onSelectTab, onOpenQuo
           </h1>
 
           <p className="font-body-lg text-base sm:text-lg text-[#5c4037] max-w-2xl leading-relaxed">
-            We inspect your home, calculate your electrical loads, and issue a written quote covering
-            every cable, breaker, and mounting rail before work starts.
+            We inspect your home, size your system, and hand you one fixed written quote—before any work begins.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto">
@@ -123,7 +122,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onSelectTab, onOpenQuo
                 <SparklesIcon className="w-6 h-6" />
               </div>
               <p className="font-headline-sm text-base font-bold text-[#1a1c1c]">Brand-new cells</p>
-              <p className="font-body-sm text-sm text-[#5c4037] mt-0.5">Grade-A Prismatic Cells</p>
+              <p className="font-body-sm text-sm text-[#5c4037] mt-0.5">Sealed fresh from factory</p>
             </div>
 
             <div className="flex flex-col items-center text-center px-2 lg:border-r lg:border-[#dedfe5]">
@@ -131,7 +130,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onSelectTab, onOpenQuo
                 <Shield01Icon className="w-6 h-6" />
               </div>
               <p className="font-headline-sm text-base font-bold text-[#1a1c1c]">10-year warranty</p>
-              <p className="font-body-sm text-sm text-[#5c4037] mt-0.5">6,000 LiFePO4 Cycles</p>
+              <p className="font-body-sm text-sm text-[#5c4037] mt-0.5">10–15 years of daily use</p>
             </div>
 
             <div className="flex flex-col items-center text-center px-2 lg:border-r lg:border-[#dedfe5]">
@@ -139,7 +138,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onSelectTab, onOpenQuo
                 <Clock01Icon className="w-6 h-6" />
               </div>
               <p className="font-headline-sm text-base font-bold text-[#1a1c1c]">24-hour replacement</p>
-              <p className="font-body-sm text-sm text-[#5c4037] mt-0.5">Direct Unit Swap on Site</p>
+              <p className="font-body-sm text-sm text-[#5c4037] mt-0.5">Direct swap at your gate</p>
             </div>
 
             <div className="flex flex-col items-center text-center px-2">
@@ -147,7 +146,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onSelectTab, onOpenQuo
                 <SecurityLockIcon className="w-6 h-6" />
               </div>
               <p className="font-headline-sm text-base font-bold text-[#1a1c1c]">30-day price lock</p>
-              <p className="font-body-sm text-sm text-[#5c4037] mt-0.5">Written Quote Protection</p>
+              <p className="font-body-sm text-sm text-[#5c4037] mt-0.5">Written quote protection</p>
             </div>
           </div>
         </div>
@@ -536,7 +535,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onSelectTab, onOpenQuo
                 Spread payments over 12, 24, or 36 months
               </h3>
               <p className="font-body-sm text-xs sm:text-sm text-[#5c4037] mt-1.5 leading-relaxed">
-                Available through clean energy desks at major commercial banks. Installation begins upon a 20% deposit, with no fees or penalties if you pay off the balance early.
+                Start installation with a 20% deposit through our partner banks—with zero penalties if you pay off early.
               </p>
             </div>
             <div className="md:col-span-7 flex flex-wrap items-center gap-3">
@@ -567,21 +566,17 @@ export const PricingView: React.FC<PricingViewProps> = ({ onSelectTab, onOpenQuo
             <h2 className="font-headline-xl text-2xl sm:text-4xl text-[#1a1c1c] font-bold tracking-tight mt-1">
               Four standards included in every installation
             </h2>
-            <p className="font-body-md text-sm sm:text-base text-[#5c4037] mt-2">
-              Every detail is specified up front so you never run into unplanned site expenses.
-            </p>
           </div>
 
-          {/* Plain Stacked List */}
-          <div className="max-w-4xl mx-auto divide-y divide-[#dedfe5] border-t border-b border-[#dedfe5]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
             {/* Promise 1 */}
-            <div className="py-6 sm:py-7 pl-4 sm:pl-6 pr-4 border-l-4 border-primary flex items-start justify-between gap-4 sm:gap-6">
+            <div className="p-6 sm:p-8 rounded-3xl bg-[#f9f9f8] border border-[#dedfe5] flex items-start justify-between gap-4">
               <div className="flex-1">
                 <h3 className="font-headline-sm text-base sm:text-xl font-bold text-[#1a1c1c] mb-1.5">
-                  Pure copper wiring and rigid conduit
+                  Pure copper wiring inside neat conduit
                 </h3>
                 <p className="font-body-md text-sm sm:text-base text-[#5c4037] leading-relaxed">
-                  Every cable is electrolytic copper run inside UV-resistant conduit and rigid trunking. We do not use aluminum wiring or leave exposed cords along your walls.
+                  Every cable runs inside clean, protective wall trunking—never aluminum wire or loose cords along your walls.
                 </p>
               </div>
               <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-primary shrink-0">
@@ -590,13 +585,13 @@ export const PricingView: React.FC<PricingViewProps> = ({ onSelectTab, onOpenQuo
             </div>
 
             {/* Promise 2 */}
-            <div className="py-6 sm:py-7 pl-4 sm:pl-6 pr-4 border-l-4 border-primary flex items-start justify-between gap-4 sm:gap-6">
+            <div className="p-6 sm:p-8 rounded-3xl bg-[#f9f9f8] border border-[#dedfe5] flex items-start justify-between gap-4">
               <div className="flex-1">
                 <h3 className="font-headline-sm text-base sm:text-xl font-bold text-[#1a1c1c] mb-1.5">
-                  Dedicated copper grounding array
+                  Safe earthing against lightning &amp; spikes
                 </h3>
                 <p className="font-body-md text-sm sm:text-base text-[#5c4037] leading-relaxed">
-                  We drive 3-meter copper-bonded grounding rods with bentonite earth enhancement into the soil to achieve under 5 Ohms electrical resistance. This protects your home and appliances from lightning and grid voltage spikes.
+                  A dedicated copper grounding rod sends power surges safely into the soil instead of through your appliances.
                 </p>
               </div>
               <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-primary shrink-0">
@@ -605,13 +600,13 @@ export const PricingView: React.FC<PricingViewProps> = ({ onSelectTab, onOpenQuo
             </div>
 
             {/* Promise 3 */}
-            <div className="py-6 sm:py-7 pl-4 sm:pl-6 pr-4 border-l-4 border-primary flex items-start justify-between gap-4 sm:gap-6">
+            <div className="p-6 sm:p-8 rounded-3xl bg-[#f9f9f8] border border-[#dedfe5] flex items-start justify-between gap-4">
               <div className="flex-1">
                 <h3 className="font-headline-sm text-base sm:text-xl font-bold text-[#1a1c1c] mb-1.5">
-                  We don't add last-minute site charges
+                  Zero surprise charges on site
                 </h3>
                 <p className="font-body-md text-sm sm:text-base text-[#5c4037] leading-relaxed">
-                  Our quote covers delivery to your door, installation labor, community interface, and crane lifts where needed. You will never be asked for additional cash on site.
+                  Delivery, installation labor, and roof mounts are all inside your quote. We never ask for extra cash on site.
                 </p>
               </div>
               <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-primary shrink-0">
@@ -620,13 +615,13 @@ export const PricingView: React.FC<PricingViewProps> = ({ onSelectTab, onOpenQuo
             </div>
 
             {/* Promise 4 */}
-            <div className="py-6 sm:py-7 pl-4 sm:pl-6 pr-4 border-l-4 border-primary flex items-start justify-between gap-4 sm:gap-6">
+            <div className="p-6 sm:p-8 rounded-3xl bg-[#f9f9f8] border border-[#dedfe5] flex items-start justify-between gap-4">
               <div className="flex-1">
                 <h3 className="font-headline-sm text-base sm:text-xl font-bold text-[#1a1c1c] mb-1.5">
-                  24-hour equipment replacement
+                  24-hour doorstep replacement
                 </h3>
                 <p className="font-body-md text-sm sm:text-base text-[#5c4037] leading-relaxed">
-                  If an inverter or lithium module flags a hardware fault during warranty, our technicians bring a working replacement directly to your house within 24 hours. You do not wait weeks for factory repairs.
+                  If anything faults under warranty, our team brings a working swap straight to your home within 24 hours.
                 </p>
               </div>
               <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-primary shrink-0">
@@ -649,7 +644,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ onSelectTab, onOpenQuo
                 We measure your actual power draw before you pay anything
               </h2>
               <p className="font-body-md text-sm sm:text-base text-[#5c4037] mb-6 leading-relaxed">
-                Our electricians visit your home with clamp meters and thermal scanners to measure starting surges on your compressors and check your distribution board. This gives you a system sized exactly for your actual loads.
+                Our engineers visit your home to test your appliances and check your distribution board—so your setup fits right from day one.
               </p>
 
               <div className="flex items-center gap-8 pt-2">

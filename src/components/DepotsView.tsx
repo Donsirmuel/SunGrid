@@ -36,9 +36,7 @@ export const DepotsView: React.FC<DepotsViewProps> = ({ onSelectTab, onOpenQuote
           </h1>
 
           <p className="font-body-lg text-base sm:text-lg text-[#5c4037] max-w-2xl leading-relaxed">
-            Instead of waiting weeks for imported replacements when an inverter faults, we keep backup inverters
-            and lithium batteries stocked in Lagos, Abuja, Port Harcourt, and Ibadan. If an issue occurs,
-            our technicians bring a tested replacement to your house.
+            We keep spare inverters and lithium batteries stocked locally in Lagos, Abuja, Port Harcourt, and Ibadan—so if anything ever faults, our team brings a replacement straight to your door.
           </p>
 
           {/* 4 Stats Cards */}
@@ -263,10 +261,10 @@ export const DepotsView: React.FC<DepotsViewProps> = ({ onSelectTab, onOpenQuote
               Warranty response
             </span>
             <h2 className="font-headline-xl text-2xl sm:text-4xl text-[#1a1c1c] font-bold tracking-tight mt-1">
-              How our 24-hour equipment replacement works
+              How our 24-hour replacement works
             </h2>
             <p className="font-body-md text-sm sm:text-base text-[#5c4037] mt-2">
-              If an inverter or battery develops an internal fault, we replace it at your home instead of making you wait weeks for repairs.
+              You never sit in darkness waiting weeks for factory repairs.
             </p>
           </div>
 
@@ -285,13 +283,13 @@ export const DepotsView: React.FC<DepotsViewProps> = ({ onSelectTab, onOpenQuote
                 </div>
                 <div className="flex-1">
                   <h3 className="font-headline-sm text-base sm:text-lg font-bold text-[#1a1c1c] mb-1.5">
-                    Fault diagnostic
+                    Quick check-in
                   </h3>
                   <p className="font-body-sm text-xs sm:text-sm text-[#5c4037] leading-relaxed mb-3">
-                    Remote monitoring flags abnormal voltage or cell imbalance, or you call our support line to report an issue.
+                    Call or message our support desk, or our monitoring alerts us automatically.
                   </p>
                   <span className="inline-block text-xs text-[#5c5e63] font-medium font-mono bg-white px-2.5 py-1 rounded-md border border-[#dedfe5]">
-                    Confirmed within minutes
+                    Confirmed in minutes
                   </span>
                 </div>
               </div>
@@ -303,10 +301,10 @@ export const DepotsView: React.FC<DepotsViewProps> = ({ onSelectTab, onOpenQuote
                 </div>
                 <div className="flex-1">
                   <h3 className="font-headline-sm text-base sm:text-lg font-bold text-[#1a1c1c] mb-1.5">
-                    Replacement unit pulled from depot
+                    Fresh unit dispatched
                   </h3>
                   <p className="font-body-sm text-xs sm:text-sm text-[#5c4037] leading-relaxed mb-3">
-                    Rather than trying to solder circuit boards in your hallway, we pull an identical working unit from our local depot stock.
+                    We pull a tested replacement straight from your nearest city depot—no hallway tinkering.
                   </p>
                   <span className="inline-block text-xs text-[#5c5e63] font-medium font-mono bg-white px-2.5 py-1 rounded-md border border-[#dedfe5]">
                     Tested before dispatch
@@ -324,10 +322,10 @@ export const DepotsView: React.FC<DepotsViewProps> = ({ onSelectTab, onOpenQuote
                     No repair wait
                   </div>
                   <h3 className="font-headline-sm text-base sm:text-lg font-bold text-[#1a1c1c] mb-1.5">
-                    24-hour equipment swap
+                    24-hour swap at home
                   </h3>
                   <p className="font-body-sm text-xs sm:text-sm text-[#5c4037] leading-relaxed mb-3">
-                    Our technicians arrive at your home, remove the faulty unit, install the replacement, and confirm all circuits are running normally.
+                    Our technicians install the working unit at your house and test every circuit.
                   </p>
                   <span className="inline-block text-xs text-primary font-bold font-mono bg-[#ffdbcf]/50 px-2.5 py-1 rounded-md border border-primary/30">
                     Within 24 hours
@@ -342,13 +340,13 @@ export const DepotsView: React.FC<DepotsViewProps> = ({ onSelectTab, onOpenQuote
                 </div>
                 <div className="flex-1">
                   <h3 className="font-headline-sm text-base sm:text-lg font-bold text-[#1a1c1c] mb-1.5">
-                    Depot bench analysis
+                    Full warranty stays active
                   </h3>
                   <p className="font-body-sm text-xs sm:text-sm text-[#5c4037] leading-relaxed mb-3">
-                    The faulty unit is returned to our testing facility for inspection. You keep the working unit in place with your original warranty intact.
+                    We take the old unit back to our bench while your home stays powered uninterrupted.
                   </p>
                   <span className="inline-block text-xs text-[#5c5e63] font-medium font-mono bg-white px-2.5 py-1 rounded-md border border-[#dedfe5]">
-                    Full warranty continues
+                    Zero downtime
                   </span>
                 </div>
               </div>
@@ -377,8 +375,7 @@ export const DepotsView: React.FC<DepotsViewProps> = ({ onSelectTab, onOpenQuote
                   Inspect our equipment in person
                 </h3>
                 <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed">
-                  Walk into any of our depots in Lagos (Lekki), Abuja (Idu), Port Harcourt (Trans-Amadi),
-                  or Ibadan (Ring Road) to see running inverters, inspect battery construction, and speak with our technicians.
+                  Visit our Lagos, Abuja, Port Harcourt, or Ibadan depots to see live systems running and chat with our engineers.
                 </p>
               </div>
 

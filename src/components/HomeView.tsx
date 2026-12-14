@@ -250,7 +250,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab, onOpenQuote }) 
                 ₦{counterFuel > 0 ? counterFuel : SHARED_METRICS.dieselSavings.averageLitersMonthly}M<span className="text-primary">+</span>
               </div>
               <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed font-medium">
-                Actual petrol and diesel expenses saved by households across Lagos, Abuja, Port Harcourt, and Ibadan.
+                Saved on petrol and diesel across Lagos, Abuja, Port Harcourt, and Ibadan homes.
               </p>
             </div>
 
@@ -262,7 +262,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab, onOpenQuote }) 
                 {counterUptime > 0 ? counterUptime.toFixed(2) : SHARED_METRICS.uptime.percentage.toFixed(2)}<span className="text-[#1a1c1c]">%</span>
               </div>
               <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed font-medium">
-                {SHARED_METRICS.uptime.description}
+                Round-the-clock power backed by local depot spares and 24-hour swaps.
               </p>
             </div>
 
@@ -274,7 +274,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab, onOpenQuote }) 
                 {counterHomes > 0 ? counterHomes.toLocaleString() : SHARED_METRICS.homesAndIndustries.count}<span className="text-primary">{SHARED_METRICS.homesAndIndustries.suffix}</span>
               </div>
               <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed font-medium">
-                {SHARED_METRICS.homesAndIndustries.description}
+                Apartments, family duplexes, clinics, and offices running quietly.
               </p>
             </div>
           </div>
@@ -292,7 +292,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab, onOpenQuote }) 
               Find out what size solar system your home needs.
             </h2>
             <p className="font-body-md text-[#5c4037] mt-2">
-              Select what you run daily. We calculate your continuous running load and the extra surge capacity needed when motors kick on.
+              Tap the appliances you run daily to see the right system size for your home.
             </p>
           </div>
           <button
@@ -651,8 +651,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab, onOpenQuote }) 
               Solar packages for different home sizes.
             </h2>
             <p className="font-body-md text-base text-[#5c4037] mt-2 leading-relaxed">
-              Complete packages with monocrystalline solar panels, safe lithium batteries,
-              copper cabling, and professional on-site installation.
+              Every package includes panels, lithium storage, copper wiring, and full installation.
             </p>
           </div>
 
@@ -787,7 +786,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab, onOpenQuote }) 
                 portable power you can take when you move.
               </h2>
               <p className="font-body-md text-sm sm:text-base text-[#5c4037] mb-6 leading-relaxed font-medium">
-                If you rent an apartment or move often, you do not need roof mounting or landlord approval. This desktop unit includes standard wall sockets, a clear digital battery readout, and a built-in carry handle. It powers refrigerators, laptops, and televisions straight out of the box. Recharges from any standard wall socket in 84 minutes, or plugs directly into portable balcony solar panels.
+                Renting an apartment or moving soon? Take quiet power with you wherever you go—no roof drilling or landlord approval needed. It runs your fridge, laptops, and TV straight out of the box, recharging from any wall socket in 84 minutes or portable balcony panels.
               </p>
 
               <div className="grid grid-cols-3 gap-4 py-4 border-y border-[#dedfe5] mb-6">
@@ -841,82 +840,86 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab, onOpenQuote }) 
       {/* SECTION 6: THE 4 SIMPLE GUARANTEES */}
       <section className="w-full bg-[#f3f4f3] py-16 lg:py-20 border-t border-[#dedfe5]">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
-          <div className="mb-10">
+          <div className="max-w-2xl mb-10">
             <span className="font-label-caps text-xs sm:text-sm text-primary uppercase tracking-widest font-bold">
               Our commitments
             </span>
             <h2 className="font-headline-xl text-3xl sm:text-4xl text-[#1a1c1c] tracking-tight font-bold mt-1">
               Four things we put in writing for every job.
             </h2>
-            <p className="font-body-md text-base text-[#5c4037] mt-1 leading-relaxed">
-              Clear standards for the equipment we use, how we wire your house, and what happens if something goes wrong.
-            </p>
           </div>
 
-          {/* Plain Stacked List */}
-          <div className="divide-y divide-[#dedfe5] border-t border-b border-[#dedfe5]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* 01 */}
-            <div className="py-7 pl-6 pr-4 border-l-4 border-primary flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex items-start gap-5">
-                <span className="font-headline-sm text-xl text-primary font-bold tabular-nums">01</span>
-                <div>
-                  <h3 className="font-headline-sm text-lg sm:text-xl text-[#1a1c1c] font-bold">
-                    Fresh Grade-A lithium cells only
-                  </h3>
-                  <p className="font-body-sm text-sm sm:text-base text-[#5c4037] max-w-3xl mt-1 leading-relaxed font-medium">
-                    Every battery pack arrives factory-sealed with fresh lithium iron phosphate cells rated for 6,000 cycles (roughly 10 to 15 years of daily use). We never install refurbished cells or old electric vehicle batteries.
-                  </p>
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#dedfe5] flex flex-col justify-between gap-4">
+              <div className="flex items-center justify-between">
+                <span className="font-headline-sm text-lg text-primary font-bold tabular-nums">01</span>
+                <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-primary">
+                  <Shield01Icon className="w-5 h-5" />
                 </div>
               </div>
-              <Shield01Icon className="w-6 h-6 text-primary shrink-0 hidden md:block" />
+              <div>
+                <h3 className="font-headline-sm text-lg sm:text-xl text-[#1a1c1c] font-bold">
+                  Brand-new batteries built for 10+ years
+                </h3>
+                <p className="font-body-sm text-sm sm:text-base text-[#5c4037] mt-1.5 leading-relaxed">
+                  Every battery arrives factory-sealed and fresh. We never install refurbished cells or old electric vehicle batteries.
+                </p>
+              </div>
             </div>
 
             {/* 02 */}
-            <div className="py-7 pl-6 pr-4 border-l-4 border-primary flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex items-start gap-5">
-                <span className="font-headline-sm text-xl text-primary font-bold tabular-nums">02</span>
-                <div>
-                  <h3 className="font-headline-sm text-lg sm:text-xl text-[#1a1c1c] font-bold">
-                    Dedicated earthing and surge suppression
-                  </h3>
-                  <p className="font-body-sm text-sm sm:text-base text-[#5c4037] max-w-3xl mt-1 leading-relaxed font-medium">
-                    We install dedicated copper earthing rods and separate DC and AC surge suppressors on your distribution board. When lightning strikes nearby or the national grid surges, excess current discharges safely into the ground instead of damaging your appliances.
-                  </p>
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#dedfe5] flex flex-col justify-between gap-4">
+              <div className="flex items-center justify-between">
+                <span className="font-headline-sm text-lg text-primary font-bold tabular-nums">02</span>
+                <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-primary">
+                  <Shield01Icon className="w-5 h-5" />
                 </div>
               </div>
-              <Shield01Icon className="w-6 h-6 text-primary shrink-0 hidden md:block" />
+              <div>
+                <h3 className="font-headline-sm text-lg sm:text-xl text-[#1a1c1c] font-bold">
+                  Protected against lightning &amp; NEPA surges
+                </h3>
+                <p className="font-body-sm text-sm sm:text-base text-[#5c4037] mt-1.5 leading-relaxed">
+                  Dedicated copper earthing and surge arrestors send voltage spikes straight into the ground instead of your appliances.
+                </p>
+              </div>
             </div>
 
             {/* 03 */}
-            <div className="py-7 pl-6 pr-4 border-l-4 border-primary flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex items-start gap-5">
-                <span className="font-headline-sm text-xl text-primary font-bold tabular-nums">03</span>
-                <div>
-                  <h3 className="font-headline-sm text-lg sm:text-xl text-[#1a1c1c] font-bold">
-                    Full-time electrical crews, no casual labor
-                  </h3>
-                  <p className="font-body-sm text-sm sm:text-base text-[#5c4037] max-w-3xl mt-1 leading-relaxed font-medium">
-                    Your installation is handled by SunGrid's full-time electricians, not temporary day laborers. Cabling is routed through neat surface conduits, roof brackets are sealed against rain leaks, and our crew measures earth resistance before handing over the system.
-                  </p>
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#dedfe5] flex flex-col justify-between gap-4">
+              <div className="flex items-center justify-between">
+                <span className="font-headline-sm text-lg text-primary font-bold tabular-nums">03</span>
+                <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-primary">
+                  <Award01Icon className="w-5 h-5" />
                 </div>
               </div>
-              <Award01Icon className="w-6 h-6 text-primary shrink-0 hidden md:block" />
+              <div>
+                <h3 className="font-headline-sm text-lg sm:text-xl text-[#1a1c1c] font-bold">
+                  Our own full-time electricians
+                </h3>
+                <p className="font-body-sm text-sm sm:text-base text-[#5c4037] mt-1.5 leading-relaxed">
+                  No casual day labor. Cables sit neatly inside wall conduit, and roof brackets are weather-sealed against rain leaks.
+                </p>
+              </div>
             </div>
 
             {/* 04 */}
-            <div className="py-7 pl-6 pr-4 border-l-4 border-primary flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex items-start gap-5">
-                <span className="font-headline-sm text-xl text-primary font-bold tabular-nums">04</span>
-                <div>
-                  <h3 className="font-headline-sm text-lg sm:text-xl text-[#1a1c1c] font-bold">
-                    24-hour equipment replacement
-                  </h3>
-                  <p className="font-body-sm text-sm sm:text-base text-[#5c4037] max-w-3xl mt-1 leading-relaxed font-medium">
-                    If an inverter or battery develops an internal fault during the warranty, our local depot brings a working replacement straight to your premises within 24 hours. We do not leave you without power while a unit sits in a workshop.
-                  </p>
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#dedfe5] flex flex-col justify-between gap-4">
+              <div className="flex items-center justify-between">
+                <span className="font-headline-sm text-lg text-primary font-bold tabular-nums">04</span>
+                <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-primary">
+                  <FlashIcon className="w-5 h-5" />
                 </div>
               </div>
-              <FlashIcon className="w-6 h-6 text-primary shrink-0 hidden md:block" />
+              <div>
+                <h3 className="font-headline-sm text-lg sm:text-xl text-[#1a1c1c] font-bold">
+                  24-hour doorstep replacement
+                </h3>
+                <p className="font-body-sm text-sm sm:text-base text-[#5c4037] mt-1.5 leading-relaxed">
+                  If an inverter or battery faults under warranty, our local depot brings a working swap straight to your gate within 24 hours.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -972,8 +975,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab, onOpenQuote }) 
                   <span className="text-xs sm:text-sm font-bold text-primary">10.0 kVA</span>
                 </div>
                 <p className="font-body-md text-sm sm:text-base text-[#5c4037] leading-relaxed mb-6">
-                  Runs 3 inverter ACs overnight, deep freezer, and overhead water pump. The family stopped
-                  operating their diesel generator completely, saving weekly fuel trips and eliminating generator noise.
+                  Runs 3 inverter ACs overnight, a deep freezer, and the water pump. The family turned off their diesel generator for good—no more fuel queues or night noise.
                 </p>
               </div>
               <div className="pt-4 border-t border-[#dedfe5] flex items-center justify-between">
@@ -1012,9 +1014,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab, onOpenQuote }) 
                     <span className="text-xs sm:text-sm font-bold text-primary">10.0 kVA dual</span>
                   </div>
                   <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed mb-4">
-                    “I host video conferences for work throughout the week. When the Abuja grid collapsed
-                    twice last month, our Starlink connection and air conditioners didn't flicker once. We haven't
-                    had to run our generator in two years.”
+                    “When the Abuja grid dropped twice last month, our Starlink and ACs didn’t flicker once. We haven’t turned on a generator in two years.”
                   </p>
                 </div>
                 <div className="pt-3 border-t border-[#dedfe5] flex items-center justify-between">
@@ -1049,9 +1049,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab, onOpenQuote }) 
                     <span className="text-xs sm:text-sm font-bold text-primary">20.0 kVA 3-phase</span>
                   </div>
                   <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed mb-4">
-                    “Refrigerated reagents and blood analyzers spoil quickly if temperatures drift or power
-                    cuts out mid-test. SunGrid balanced all three phases across the building so our machines run
-                    uninterrupted around the clock.”
+                    “Our lab fridges and blood analyzers can’t afford a single power cut. SunGrid balanced our three phases so everything runs 24/7.”
                   </p>
                 </div>
                 <div className="pt-3 border-t border-[#dedfe5] flex items-center justify-between">
@@ -1074,8 +1072,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab, onOpenQuote }) 
                 A quiet home starts with an honest load audit.
               </h3>
               <p className="font-body-md text-sm sm:text-base text-[#5c4037] leading-relaxed">
-                Let our engineers measure your electrical load this week. We inspect your distribution board,
-                roof layout, and motor surge requirements in Lagos, Abuja, Port Harcourt, and Ibadan.
+                Have our engineers check your distribution board and roof this week in Lagos, Abuja, Port Harcourt, or Ibadan.
               </p>
             </div>
 

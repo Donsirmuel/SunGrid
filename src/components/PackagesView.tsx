@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
 import { NavTab } from '../types';
 import { PACKAGES, formatFullNaira, formatMonthlyNaira, formatKva } from '../data/packages';
+import { IMAGES } from '../data/assets';
+import { LazyImage } from './LazyImage';
 import { DailyEnergyYieldChart } from './DailyEnergyYieldChart';
 import { 
   FlashIcon, 
   VolumeMute01Icon, 
   Shield01Icon, 
   Calculator01Icon, 
-  BatteryCharging01Icon
+  BatteryCharging01Icon,
+  Sun01Icon,
+  ArrowRight01Icon
 } from 'hugeicons-react';
 
 interface PackagesViewProps {
@@ -15,8 +19,57 @@ interface PackagesViewProps {
   onOpenQuote: (packageName?: string) => void;
 }
 
+const SYSTEM_FLOW_STEPS = [
+  {
+    id: 'panels',
+    step: '01',
+    title: 'Solar panels',
+    headline: 'Catch daylight on your roof',
+    description:
+      'Panels turn overhead sun and reflected light into steady electricity all day—even when harmattan dust or rain clouds roll in.',
+    highlight: 'Works in overcast & rainy seasons',
+    image: IMAGES.roofArraySunny,
+    imageAlt: 'Bifacial solar panels mounted neatly on a Nigerian home roof'
+  },
+  {
+    id: 'inverter',
+    step: '02',
+    title: 'Hybrid inverter',
+    headline: 'Powers your home without flicker',
+    description:
+      'Turns solar and battery power into normal wall-socket electricity, and handles the heavy startup kick when pumps or ACs turn on.',
+    highlight: 'Switches over before your Wi-Fi blinks',
+    image: IMAGES.engineerInstall,
+    imageAlt: 'SunGrid engineer inspecting wall-mounted hybrid solar inverter'
+  },
+  {
+    id: 'battery',
+    step: '03',
+    title: 'Lithium battery',
+    headline: 'Stores quiet power for the night',
+    description:
+      'Keeps your bedrooms cool and your freezer running through the night without fumes, heat, or waking up to refuel a generator.',
+    highlight: 'Built for 10 to 15 years of daily use',
+    image: IMAGES.compactApartment,
+    imageAlt: 'Wall-mounted lithium battery storage unit'
+  },
+  {
+    id: 'protection',
+    step: '04',
+    title: 'Earthing & surge guard',
+    headline: 'Protects appliances from NEPA spikes',
+    description:
+      'A dedicated copper earth rod and surge arrestors send lightning or sudden grid spikes safely into the ground—not into your TV or fridge.',
+    highlight: 'Included on every single job',
+    image: IMAGES.telemetryAudit,
+    imageAlt: 'Engineer testing home distribution board and earthing'
+  }
+];
+
 export const PackagesView: React.FC<PackagesViewProps> = ({ onSelectTab, onOpenQuote }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [activeFlowId, setActiveFlowId] = useState<string>('panels');
+  const activeFlow = SYSTEM_FLOW_STEPS.find((s) => s.id === activeFlowId) || SYSTEM_FLOW_STEPS[0];
 
   const filterCategories = [
     { id: 'all', label: 'All Packages' },
@@ -41,8 +94,7 @@ export const PackagesView: React.FC<PackagesViewProps> = ({ onSelectTab, onOpenQ
           </h1>
 
           <p className="font-body-lg text-base sm:text-lg text-[#5c4037] max-w-2xl font-normal leading-relaxed">
-            Complete solar installations with high-efficiency solar panels, long-life lithium batteries,
-            and surface-trunked copper wiring designed for Nigerian grid conditions.
+            Complete home and business solar setups engineered for quiet sleep, zero fuel queues, and clean walls.
           </p>
 
           {/* Single intro line + comparison link */}
@@ -210,104 +262,99 @@ export const PackagesView: React.FC<PackagesViewProps> = ({ onSelectTab, onOpenQ
         </div>
       </section>
 
-      {/* DEDICATED SECTION: HARDWARE SPECS & WHAT THEY MEAN */}
+      {/* DEDICATED SECTION: INTERACTIVE VISUAL SYSTEM FLOW */}
       <section id="hardware-specs" className="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20 w-full scroll-mt-12">
-        <div className="max-w-3xl mb-8 sm:mb-12">
+        <div className="max-w-2xl mb-8 sm:mb-10">
           <span className="font-label-caps text-xs sm:text-sm text-primary uppercase tracking-widest font-bold">
-            Component guide
+            How the system works
           </span>
           <h2 className="font-headline-xl text-2xl sm:text-4xl text-[#1a1c1c] font-bold tracking-tight mt-1">
-            What each component does in plain language
+            Four simple parts working together
           </h2>
           <p className="font-body-md text-sm sm:text-base text-[#5c4037] mt-2 leading-relaxed">
-            Every component explained in terms of real-world home performance, not manufacturer marketing.
+            Tap any step to see what each part does in plain everyday terms.
           </p>
         </div>
 
-        {/* Stacked Breakdown List with strong left border per item */}
-        <div className="divide-y divide-[#dedfe5] border-t border-b border-[#dedfe5] bg-white rounded-2xl shadow-xs border border-[#dedfe5] overflow-hidden">
-          {/* Inverter */}
-          <div className="p-5 sm:p-8 border-l-4 border-primary flex flex-col md:flex-row md:items-start justify-between gap-3 sm:gap-4">
-            <div className="md:w-5/12">
-              <span className="font-label-caps text-xs sm:text-sm text-primary font-bold uppercase tracking-wider block mb-1">
-                Inverter:
-              </span>
-              <h3 className="font-headline-sm text-lg sm:text-xl font-bold text-[#1a1c1c]">
-                Low-frequency hybrid inverter
-              </h3>
-            </div>
-            <div className="md:w-7/12">
-              <p className="font-body-md text-sm sm:text-base text-[#5c4037] leading-relaxed font-medium">
-                An inverter converts direct current (DC) power from your panels and batteries into alternating current (AC) power for your wall sockets. A hybrid unit can draw from solar, battery, grid, or generator automatically, and absorbs high startup kicks when pumps or AC compressors turn on.
-              </p>
-            </div>
-          </div>
+        {/* Interactive 4-Step Flow Selector */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          {SYSTEM_FLOW_STEPS.map((item) => {
+            const isSelected = item.id === activeFlow.id;
+            const StepIcon =
+              item.id === 'panels'
+                ? Sun01Icon
+                : item.id === 'inverter'
+                ? FlashIcon
+                : item.id === 'battery'
+                ? BatteryCharging01Icon
+                : Shield01Icon;
 
-          {/* Battery */}
-          <div className="p-5 sm:p-8 border-l-4 border-primary flex flex-col md:flex-row md:items-start justify-between gap-3 sm:gap-4">
-            <div className="md:w-5/12">
-              <span className="font-label-caps text-xs sm:text-sm text-primary font-bold uppercase tracking-wider block mb-1">
-                Battery storage:
-              </span>
-              <h3 className="font-headline-sm text-lg sm:text-xl font-bold text-[#1a1c1c]">
-                Lithium iron phosphate (LiFePO4) battery
-              </h3>
-            </div>
-            <div className="md:w-7/12">
-              <p className="font-body-md text-sm sm:text-base text-[#5c4037] leading-relaxed font-medium">
-                The safest modern battery chemistry for home storage. It does not overheat easily and lasts 6,000 charge cycles (about 10 to 15 years of daily use), compared to older lead-acid batteries that usually fail within two years.
-              </p>
-            </div>
-          </div>
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveFlowId(item.id)}
+                className={`p-4 sm:p-5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-3 min-h-[104px] ${
+                  isSelected
+                    ? 'bg-white border-2 border-primary shadow-sm'
+                    : 'bg-[#f3f4f3]/70 border-[#dedfe5] hover:bg-white'
+                }`}
+              >
+                <div className="flex items-center justify-between w-full">
+                  <span className={`text-xs font-bold tabular-nums ${isSelected ? 'text-primary' : 'text-[#5c5e63]'}`}>
+                    {item.step}
+                  </span>
+                  <div
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                      isSelected ? 'bg-orange-50 text-primary' : 'bg-white text-[#5c5e63]'
+                    }`}
+                  >
+                    <StepIcon className="w-4 h-4" />
+                  </div>
+                </div>
+                <span className="font-headline-sm text-base sm:text-lg font-bold text-[#1a1c1c]">
+                  {item.title}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-          {/* Solar Array */}
-          <div className="p-5 sm:p-8 border-l-4 border-primary flex flex-col md:flex-row md:items-start justify-between gap-3 sm:gap-4">
-            <div className="md:w-5/12">
-              <span className="font-label-caps text-xs sm:text-sm text-primary font-bold uppercase tracking-wider block mb-1">
-                Solar panels:
-              </span>
-              <h3 className="font-headline-sm text-lg sm:text-xl font-bold text-[#1a1c1c]">
-                Bifacial monocrystalline solar panels
-              </h3>
-            </div>
-            <div className="md:w-7/12">
-              <p className="font-body-md text-sm sm:text-base text-[#5c4037] leading-relaxed font-medium">
-                Panels that generate electricity from overhead sun and light reflected off your roof tiles on the underside. Monocrystalline silicon maintains high output even under intense tropical heat.
-              </p>
-            </div>
+        {/* Active Step Visual + Plain-Language Detail Card */}
+        <div
+          key={activeFlow.id}
+          className="bg-white rounded-3xl border border-[#dedfe5] overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 items-center animate-fadeIn"
+        >
+          <div className="lg:col-span-6 h-64 sm:h-80 w-full relative overflow-hidden bg-neutral-100">
+            <LazyImage
+              src={activeFlow.image}
+              alt={activeFlow.imageAlt}
+              className="w-full h-full object-cover"
+            />
           </div>
-
-          {/* Switch Speed */}
-          <div className="p-5 sm:p-8 border-l-4 border-primary flex flex-col md:flex-row md:items-start justify-between gap-3 sm:gap-4">
-            <div className="md:w-5/12">
-              <span className="font-label-caps text-xs sm:text-sm text-primary font-bold uppercase tracking-wider block mb-1">
-                Automatic transfer switch:
-              </span>
-              <h3 className="font-headline-sm text-lg sm:text-xl font-bold text-[#1a1c1c]">
-                Sub-4 millisecond transfer speed
-              </h3>
-            </div>
-            <div className="md:w-7/12">
-              <p className="font-body-md text-sm sm:text-base text-[#5c4037] leading-relaxed font-medium">
-                When grid power cuts out, the system takes over in under 4 milliseconds. Because that is faster than a monitor refreshes, desktop computers, Wi-Fi routers, and TVs stay on without rebooting.
-              </p>
-            </div>
-          </div>
-
-          {/* Surge Protection */}
-          <div className="p-5 sm:p-8 border-l-4 border-primary flex flex-col md:flex-row md:items-start justify-between gap-3 sm:gap-4">
-            <div className="md:w-5/12">
-              <span className="font-label-caps text-xs sm:text-sm text-primary font-bold uppercase tracking-wider block mb-1">
-                Earthing &amp; surge protection:
-              </span>
-              <h3 className="font-headline-sm text-lg sm:text-xl font-bold text-[#1a1c1c]">
-                Chemical copper grounding rod &amp; surge arrestors
-              </h3>
-            </div>
-            <div className="md:w-7/12">
-              <p className="font-body-md text-sm sm:text-base text-[#5c4037] leading-relaxed font-medium">
-                A copper rod driven deep into the soil with conductive chemical enhancement, plus surge arrestors on your board. Voltage spikes from lightning or the grid get diverted safely into the ground rather than through your appliances.
-              </p>
+          <div className="lg:col-span-6 p-6 sm:p-10 space-y-4">
+            <span className="inline-block px-3 py-1 rounded-full bg-orange-50 text-primary text-xs font-semibold">
+              Step {activeFlow.step} · {activeFlow.highlight}
+            </span>
+            <h3 className="font-headline-lg text-2xl sm:text-3xl font-bold text-[#1a1c1c] leading-tight">
+              {activeFlow.headline}
+            </h3>
+            <p className="font-body-md text-base text-[#5c4037] leading-relaxed">
+              {activeFlow.description}
+            </p>
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const currentIndex = SYSTEM_FLOW_STEPS.findIndex((s) => s.id === activeFlow.id);
+                  const nextIndex = (currentIndex + 1) % SYSTEM_FLOW_STEPS.length;
+                  setActiveFlowId(SYSTEM_FLOW_STEPS[nextIndex].id);
+                }}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-container cursor-pointer"
+              >
+                <span>Next step: {SYSTEM_FLOW_STEPS[(SYSTEM_FLOW_STEPS.findIndex((s) => s.id === activeFlow.id) + 1) % SYSTEM_FLOW_STEPS.length].title}</span>
+                <ArrowRight01Icon className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
@@ -329,61 +376,58 @@ export const PackagesView: React.FC<PackagesViewProps> = ({ onSelectTab, onOpenQ
           <h2 className="font-headline-xl text-2xl sm:text-4xl text-[#1a1c1c] font-bold tracking-tight mt-1">
             What goes into every SunGrid installation
           </h2>
-          <p className="font-body-md text-sm sm:text-base text-[#5c4037] mt-2 leading-relaxed">
-            Every breaker, cable, and mounting bracket is chosen to withstand tropical humidity and prolonged heat.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Feature 1 */}
           <div className="p-6 rounded-2xl bg-white border border-[#dedfe5] shadow-xs flex flex-col justify-start">
-            <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-primary mb-4">
-              <FlashIcon className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-xl bg-orange-50 flex items-center justify-center text-primary mb-4">
+              <FlashIcon className="w-5 h-5" />
             </div>
-            <h4 className="font-headline-sm text-lg font-bold text-[#1a1c1c] mb-1">
+            <h4 className="font-headline-sm text-lg font-bold text-[#1a1c1c] mb-1.5">
               Pure copper wiring
             </h4>
-            <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed font-medium">
-              We use heavy electrolytic copper cabling (never aluminum or copper-clad wire) inside protective conduit to prevent heat buildup and voltage drop under continuous heavy loads.
+            <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed">
+              100% pure copper cables tucked cleanly inside wall conduit—no exposed cords or overheating.
             </p>
           </div>
 
           {/* Feature 2 */}
           <div className="p-6 rounded-2xl bg-white border border-[#dedfe5] shadow-xs flex flex-col justify-start">
-            <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-primary mb-4">
-              <VolumeMute01Icon className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-xl bg-orange-50 flex items-center justify-center text-primary mb-4">
+              <VolumeMute01Icon className="w-5 h-5" />
             </div>
-            <h4 className="font-headline-sm text-lg font-bold text-[#1a1c1c] mb-1">
-              Quiet inverter operation
+            <h4 className="font-headline-sm text-lg font-bold text-[#1a1c1c] mb-1.5">
+              Whisper-quiet operation
             </h4>
-            <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed font-medium">
-              Smart magnetic cooling keeps operating noise under 25 decibels, which is quieter than a whisper in your hallway.
+            <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed">
+              Runs quieter than a whisper in your hallway, so your family sleeps without generator rattle.
             </p>
           </div>
 
           {/* Feature 3 */}
           <div className="p-6 rounded-2xl bg-white border border-[#dedfe5] shadow-xs flex flex-col justify-start">
-            <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-primary mb-4">
-              <BatteryCharging01Icon className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-xl bg-orange-50 flex items-center justify-center text-primary mb-4">
+              <BatteryCharging01Icon className="w-5 h-5" />
             </div>
-            <h4 className="font-headline-sm text-lg font-bold text-[#1a1c1c] mb-1">
-              10 to 15-year lithium batteries
+            <h4 className="font-headline-sm text-lg font-bold text-[#1a1c1c] mb-1.5">
+              10 to 15-year batteries
             </h4>
-            <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed font-medium">
-              Grade-A prismatic lithium iron phosphate cells with built-in thermal protection, safe management circuits, and 6,000 deep cycle endurance.
+            <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed">
+              Brand-new lithium batteries built for over a decade of daily charging, not 2-year lead-acid swaps.
             </p>
           </div>
 
           {/* Feature 4 */}
           <div className="p-6 rounded-2xl bg-white border border-[#dedfe5] shadow-xs flex flex-col justify-start">
-            <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-primary mb-4">
-              <Shield01Icon className="w-6 h-6" />
+            <div className="w-11 h-11 rounded-xl bg-orange-50 flex items-center justify-center text-primary mb-4">
+              <Shield01Icon className="w-5 h-5" />
             </div>
-            <h4 className="font-headline-sm text-lg font-bold text-[#1a1c1c] mb-1">
-              Leak-proof roof mountings
+            <h4 className="font-headline-sm text-lg font-bold text-[#1a1c1c] mb-1.5">
+              Leak-proof roof mounts
             </h4>
-            <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed font-medium">
-              EPDM rubber-sealed clamps and aircraft-grade aluminum rails secure panels to your roof without causing rainwater leaks during heavy storms.
+            <p className="font-body-sm text-sm sm:text-base text-[#5c4037] leading-relaxed">
+              Rubber-sealed roof brackets built to hold firm through heavy storms without rainwater leaks.
             </p>
           </div>
         </div>
@@ -400,7 +444,7 @@ export const PackagesView: React.FC<PackagesViewProps> = ({ onSelectTab, onOpenQ
               Not sure which package fits your appliances?
             </h3>
             <p className="font-body-md text-sm sm:text-base text-[#5c4037] leading-relaxed">
-              Use our 2-minute load calculator or book an on-site audit to have an electrical engineer evaluate your distribution board and roof space in Lagos, Abuja, Port Harcourt, or Ibadan.
+              Try our 2-minute load calculator, or invite an engineer over for a free inspection in Lagos, Abuja, Port Harcourt, or Ibadan.
             </p>
           </div>
 
